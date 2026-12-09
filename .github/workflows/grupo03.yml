@@ -1,0 +1,40 @@
+
+name: Grupo 03
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  GRUPO: "Grupo 03"
+  CURSO: "Herramientas de Desarrollo"
+  DESPEDIDA: "SI"
+
+jobs:
+  demostracion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prueba de mensajes
+        run: echo "Hola, integrantes del $GRUPO. Bienvenidos a GitHub Actions."
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Nombre del grupo: $GRUPO"
+          echo "Nombre del curso: $CURSO"
+          echo "Mostrar despedida: $DESPEDIDA"
+
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Repositorio: $GITHUB_REPOSITORY"
+          echo "Dueno del repositorio: $GITHUB_REPOSITORY_OWNER"
+          echo "Usuario que inicia el workflow: $GITHUB_ACTOR"
+
+      - name: Con Despedida
+        if: ${{ env.DESPEDIDA == 'SI' }}
+        run: echo "Hasta pronto, integrantes del $GRUPO."
+
+      - name: Sin despedida
+        if: ${{ env.DESPEDIDA == 'NO' }}
+        run: echo "El workflow finaliza sin despedida."
